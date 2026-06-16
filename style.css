@@ -1,0 +1,302 @@
+:root{
+    --bg-color1:#212529;
+    --bg-color2:#2a2b2d;
+    --aqi-1:#dee698;
+    --aqi-2:#e1cf2d;
+    --aqi-3:#f9be0c;
+    --aqi-4:#ff7043;
+    --aqi-5:#ef5350;
+    --aqi-6:#ffffff;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    background-color: var(--bg-color1);
+    color: white;
+    font-family: sans-serif;
+    padding: 0 15px;
+}
+.header{
+    position: sticky;
+    top: 0px;
+    background-color: var(--bg-color1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 15px 0;
+    outline: none;
+
+}
+#city_input{
+    background-color: var(--bg-color2);
+    border: none;
+    padding: 12px;
+    font-size: 19px;
+    color: white;
+    border-radius: 25px;
+    outline: none;
+}
+#searchBtn{
+    border: none;
+    font-size: 18px;
+    padding: 5px;
+    border-radius: 25px;
+    background-color: white;
+    cursor: pointer;
+
+}
+#locationBtn{
+    border: none;
+    font-size: 18px;
+    padding: 5px;
+    border-radius: 25px;
+    background-color:#ea6e4b;
+    cursor: pointer;
+
+}
+.card{
+    background-color: var(--bg-color2);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    & p{
+        font-size: 19px;
+        color: grey;
+    }
+    & p i{
+        margin-top: 11px;
+    }
+    & h2{
+        font-size: 32px;
+        font-weight: 500;
+    }
+}
+#day{
+        padding:5px;
+    }
+
+.weather-data{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    & .weather-left{
+        grid-column: span 1;
+        & .curent-weather{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding:6px;
+            & p{
+                color: white;
+            }
+            & h2{
+                margin:7px 0;
+            }
+        }
+        & .forecast-item{
+            padding: 2px;
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            place-items: center;
+            margin-bottom:-5px;
+            
+            & .iconwrapper{
+                display: flex;
+                align-items: center;
+
+
+            }
+        }
+    }
+    & .day-forecast{
+        min-height: 500px;
+        
+    }
+}
+.weather-right{
+    grid-column: span 3;
+    padding:30px;
+    & h2{
+        margin-bottom: 10px;
+    }   
+}
+.highlights{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    column-gap: 15px;
+    & .card:nth-of-type(1),
+    & .card:nth-of-type(2){
+        grid-column: span 2;
+    } 
+    & .card-head{
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        & .air-index{
+            color: black;
+            padding: 5px 10px;
+            border-radius: 15px;
+            
+        }
+        & .aqi-1{
+            background-color: var(--aqi-1);
+        }
+        & .aqi-2{
+            background-color: var(--aqi-2);
+        }
+        & .aqi-3{
+            background-color: var(--aqi-3);
+        }
+        & .aqi-4{
+            background-color: var(--aqi-4);
+        }
+        & .aqi-5{
+            background-color: var(--aqi-5);
+        }
+        & .aqi-6{
+            background-color: var(--aqi-6);
+        }
+    }
+}
+.air-indices{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    place-items: center;
+    & p{
+        text-align: center;
+    }
+
+}
+.sunrise-sunset{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    & .item{
+        display: flex;
+        align-items: center;
+        gap:10px;
+        & h2{
+            margin-top: 15px;
+        }
+    }
+}
+.sunrise-sunset .icon{
+    font-size: 70px;
+}
+.icons{
+    display: flex;
+    justify-content: space-between;
+    & i{
+        margin-top: 27px;
+    }
+}
+.card{
+    padding: 20px;
+}
+.hourly-forecast{
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    column-gap: 10px;
+
+    
+    & .card{
+        text-align: center;
+        /* padding-right: 27px; */
+    }
+}
+.iconwrapper img {
+    width: 100px;
+    height: 100px;
+}
+
+.hourly-forecast img{
+    width: 100px;
+    height: 100px;
+
+}
+.weather-icon img{
+    width: 100px;
+    height: 100px;
+
+}
+hr{
+    margin-bottom: 10px;
+}
+
+.hourly-forecast{
+    grid-template-columns: repeat(7,1fr);
+    
+}
+
+@media(max-width:1300px){
+    .weather-data{
+        grid-template-columns: repeat(3,1fr);
+        & .weather-right{
+            grid-column: span 2;
+            & .highlights{
+                grid-template-columns: repeat(3,1fr);
+                & .card:nth-of-type(1){
+                    grid-column: span 3;
+                }
+            }
+            & .hourly-forecast{
+                grid-template-columns: repeat(3,1fr);
+            }
+        }
+    }
+    #day{
+        padding:20px;
+    }
+
+}
+@media(max-width:1069px){
+    .weather-data .weather-right .highlights{
+        & .card{
+            grid-column: span 3;
+        }
+        & .air-indices{
+            grid-template-columns: repeat(3,1fr);
+        }
+    }
+}
+@media(max-width:850px){
+    
+    .weather-data{
+        grid-template-columns: 1fr;
+        & status{
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            grid-template-rows: repeat(3,1fr);
+            
+            
+        }
+    }
+}
+@media(max-width:710px){
+    .header{
+        flex-direction: column;
+        & h2{
+            margin-bottom: 8px;
+        }
+        & #city_input,#searchBtn,#locationBtn{
+            width: 100%;
+            margin-bottom: 10px;
+        }
+    }
+}
+@media(max-width:507px){
+    .weather-data .weather-right .highlights .sunrise-sunset{
+        grid-template-columns: 1fr;
+    }
+    .weather-data .weather-right .hourly-forecast{
+                grid-template-columns: repeat(2,1fr);
+            }
+    .weather-data .weather-right .highlights .air-indices{
+        grid-template-columns: repeat(2,1fr);
+    }
+} 
+
+
